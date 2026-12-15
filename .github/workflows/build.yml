@@ -48,7 +48,7 @@ jobs:
         fetch-depth: 0
 
     - name: Semantic Versioning
-      uses: paulhatch/semantic-version@4d6da96a9bc3116da3613309a11ff75fba58eb8d # v6.0.4
+      uses: paulhatch/semantic-version@5ae1354e589c5a67345fb2c6e65b025ff676d7c7 # v6.0.7
       id: get_version
       with:
         tag_prefix: "v"
@@ -143,7 +143,7 @@ jobs:
 
     - name: Setup .NET
       if: steps.get_version.outputs.changed == 'true' || github.event.inputs.forceRebuild == 'true'
-      uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         dotnet-version: 8.0.x
 
@@ -195,7 +195,7 @@ jobs:
       working-directory: "."
     
     - name: Publish Artifacts
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: build-artifacts-${{ matrix.solutionName }}
         path: '${{ matrix.changeScope }}/${{ matrix.solutionSubFolder }}/bin/**'
@@ -219,7 +219,7 @@ jobs:
 
     - name: Create Release
       if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/release') && (steps.get_version.outputs.changed == 'true' || github.event.inputs.forceRebuild == 'true')
-      uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
